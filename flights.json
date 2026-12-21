@@ -1,0 +1,218 @@
+[
+  {
+    "flight": "AI101",
+    "airline": "Air India",
+    "from": {
+      "code": "DEL",
+      "city": "Delhi"
+    },
+    "to": {
+      "code": "BOM",
+      "city": "Mumbai"
+    },
+    "scheduledDeparture": "06:00",
+    "estimatedDeparture": "06:00",
+    "scheduledArrival": "08:10",
+    "estimatedArrival": "08:10",
+    "status": "On time",
+    "delayMinutes": 0
+  },
+  {
+    "flight": "AI202",
+    "airline": "Air India",
+    "from": {
+      "code": "BOM",
+      "city": "Mumbai"
+    },
+    "to": {
+      "code": "BLR",
+      "city": "Bengaluru"
+    },
+    "scheduledDeparture": "09:30",
+    "estimatedDeparture": "10:15",
+    "scheduledArrival": "11:20",
+    "estimatedArrival": "12:05",
+    "status": "Delayed",
+    "delayMinutes": 45
+  },
+  {
+    "flight": "6E345",
+    "airline": "IndiGo",
+    "from": {
+      "code": "DEL",
+      "city": "Delhi"
+    },
+    "to": {
+      "code": "GOI",
+      "city": "Goa"
+    },
+    "scheduledDeparture": "07:15",
+    "estimatedDeparture": "07:15",
+    "scheduledArrival": "10:00",
+    "estimatedArrival": "10:00",
+    "status": "Landed",
+    "delayMinutes": 0
+  },
+  {
+    "flight": "6E512",
+    "airline": "IndiGo",
+    "from": {
+      "code": "BLR",
+      "city": "Bengaluru"
+    },
+    "to": {
+      "code": "HYD",
+      "city": "Hyderabad"
+    },
+    "scheduledDeparture": "13:40",
+    "estimatedDeparture": "14:25",
+    "scheduledArrival": "14:50",
+    "estimatedArrival": "15:35",
+    "status": "Delayed",
+    "delayMinutes": 45
+  },
+  {
+    "flight": "UK811",
+    "airline": "Vistara",
+    "from": {
+      "code": "DEL",
+      "city": "Delhi"
+    },
+    "to": {
+      "code": "CCU",
+      "city": "Kolkata"
+    },
+    "scheduledDeparture": "11:05",
+    "estimatedDeparture": "11:05",
+    "scheduledArrival": "13:15",
+    "estimatedArrival": "13:15",
+    "status": "On time",
+    "delayMinutes": 0
+  },
+  {
+    "flight": "SG207",
+    "airline": "SpiceJet",
+    "from": {
+      "code": "AMD",
+      "city": "Ahmedabad"
+    },
+    "to": {
+      "code": "DEL",
+      "city": "Delhi"
+    },
+    "scheduledDeparture": "15:20",
+    "estimatedDeparture": "16:20",
+    "scheduledArrival": "17:05",
+    "estimatedArrival": "18:05",
+    "status": "Delayed",
+    "delayMinutes": 60
+  },
+  {
+    "flight": "QP1408",
+    "airline": "Akasa Air",
+    "from": {
+      "code": "BOM",
+      "city": "Mumbai"
+    },
+    "to": {
+      "code": "COK",
+      "city": "Kochi"
+    },
+    "scheduledDeparture": "18:00",
+    "estimatedDeparture": "18:00",
+    "scheduledArrival": "19:55",
+    "estimatedArrival": "19:55",
+    "status": "On time",
+    "delayMinutes": 0
+  },
+  {
+    "flight": "EK501",
+    "airline": "Emirates",
+    "from": {
+      "code": "DXB",
+      "city": "Dubai"
+    },
+    "to": {
+      "code": "DEL",
+      "city": "Delhi"
+    },
+    "scheduledDeparture": "03:35",
+    "estimatedDeparture": "03:35",
+    "scheduledArrival": "08:10",
+    "estimatedArrival": "08:10",
+    "status": "Landed",
+    "delayMinutes": 0
+  },
+  {
+    "flight": "BA142",
+    "airline": "British Airways",
+    "from": {
+      "code": "LHR",
+      "city": "London"
+    },
+    "to": {
+      "code": "BOM",
+      "city": "Mumbai"
+    },
+    "scheduledDeparture": "21:30",
+    "estimatedDeparture": "21:50",
+    "scheduledArrival": "10:05",
+    "estimatedArrival": "10:25",
+    "status": "Delayed",
+    "delayMinutes": 20
+  },
+  {
+    "flight": "LH760",
+    "airline": "Lufthansa",
+    "from": {
+      "code": "FRA",
+      "city": "Frankfurt"
+    },
+    "to": {
+      "code": "DEL",
+      "city": "Delhi"
+    },
+    "scheduledDeparture": "13:55",
+    "estimatedDeparture": "13:55",
+    "scheduledArrival": "00:50",
+    "estimatedArrival": "00:50",
+    "status": "On time",
+    "delayMinutes": 0
+  },
+  {
+    "flight": "SQ422",
+    "airline": "Singapore Airlines",
+    "from": {
+      "code": "SIN",
+      "city": "Singapore"
+    },
+    "to": {
+      "code": "DEL",
+      "city": "Delhi"
+    },
+    "scheduledDeparture": "00:25",
+    "estimatedDeparture": "00:25",
+    "scheduledArrival": "03:55",
+    "estimatedArrival": "03:55",
+    "status": "Landed",
+    "delayMinutes": 0
+  },
+  {
+    "flight": "AA100",
+    "airline": "American Airlines",
+    "from": {
+      "code": "JFK",
+      "city": "New York"
+    },
+    "to": {
+      "code": "LHR",
+      "city": "London"
+    },
+    "scheduledDeparture": "19:00",
+    "estimatedDeparture": "20:30",
+    "scheduledArrival": "07:05",
+    "estimatedArrival": "08:35",
+    "status": "Delayed",
+    "delayMinutes": 90
+  }
+]

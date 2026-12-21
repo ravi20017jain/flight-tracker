@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flight Status Checker</title>
+<style>
+  :root { --bg:#f3f6fb; --card:#fff; --ink:#14213d; --muted:#6b7a90; --line:#e2e8f0;
+          --ok:#15803d; --okbg:#dcfce7; --warn:#b45309; --warnbg:#fef3c7; --done:#1d4ed8; --donebg:#dbeafe; --accent:#2563eb; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+  main { max-width:520px; margin:0 auto; padding:24px 16px 48px; }
+  h1 { font-size:1.5rem; margin:8px 0 4px; }
+  .sub { color:var(--muted); margin:0 0 20px; }
+  form { display:flex; gap:8px; }
+  input { flex:1; min-width:0; padding:12px 14px; font-size:1rem; border:1px solid var(--line); border-radius:10px; text-transform:uppercase; }
+  input:focus { outline:2px solid var(--accent); border-color:transparent; }
+  button { padding:12px 18px; font-size:1rem; border:0; border-radius:10px; background:var(--accent); color:#fff; font-weight:600; cursor:pointer; }
+  .hint { color:var(--muted); font-size:.85rem; margin:10px 0 0; }
+  .hint a { color:var(--accent); cursor:pointer; text-decoration:underline; }
+  .card { background:var(--card); border-radius:14px; padding:18px; margin-top:20px; box-shadow:0 1px 3px rgba(20,33,61,.1); }
+  .top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .airline { color:var(--muted); font-size:.9rem; }
+  .fno { font-size:1.3rem; font-weight:700; }
+  .badge { padding:4px 12px; border-radius:999px; font-weight:600; font-size:.85rem; white-space:nowrap; }
+  .s-ontime { background:var(--okbg); color:var(--ok); }
+  .s-delayed { background:var(--warnbg); color:var(--warn); }
+  .s-landed { background:var(--donebg); color:var(--done); }
+  .route { display:flex; align-items:center; justify-content:space-between; margin:18px 0; text-align:center; }
+  .route .code { font-size:1.8rem; font-weight:700; }
+  .route .city { color:var(--muted); font-size:.85rem; }
+  .arrow { font-size:1.4rem; color:var(--muted); }
+  table { width:100%; border-collapse:collapse; font-size:.95rem; }
+  th, td { padding:8px 0; border-top:1px solid var(--line); text-align:left; }
+  th { color:var(--muted); font-weight:500; }
+  td:not(:first-child), th:not(:first-child) { text-align:right; }
+  .late { color:var(--warn); font-weight:600; }
+  .delay { margin-top:12px; padding-top:12px; border-top:1px solid var(--line); display:flex; justify-content:space-between; }
+  .msg { text-align:center; color:var(--muted); }
+  .msg strong { display:block; color:var(--ink); margin-bottom:4px; }
+  .note { color:var(--muted); font-size:.75rem; margin-top:10px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>✈️ Flight Status</h1>
+  <p class="sub">Enter a flight number to check its status.</p>
+  <form id="form" autocomplete="off">
+    <input id="q" type="text" placeholder="e.g. AI101" aria-label="Flight number" maxlength="8" autofocus>
+    <button type="submit">Check</button>
+  </form>
+  <p class="hint" id="hint"></p>
+  <div id="out" aria-live="polite"></div>
+</main>
+<script>
+(function () {
+  var flights = null, loadError = false;
+  var out = document.getElementById("out"), q = document.getElementById("q");
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c];
+    });
+  }
+  function norm(s) { return s.replace(/[\s-]+/g, "").toUpperCase(); }
+
+  fetch("flights.json")
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (d) {
+      flights = d;
+      var ex = d.slice(0, 4).map(function (f) {
+        return '<a data-f="' + esc(f.flight) + '">' + esc(f.flight) + "</a>";
+      }).join(", ");
+      document.getElementById("hint").innerHTML = "Try: " + ex;
+    })
+    .catch(function () { loadError = true; });
+
+  function msg(title, body) {
+    out.innerHTML = '<div class="card msg"><strong>' + title + "</strong>" + body + "</div>";
+  }
+
+  function render(f) {
+    var cls = f.status === "Delayed" ? "s-delayed" : f.status === "Landed" ? "s-landed" : "s-ontime";
+    var late = f.delayMinutes > 0 ? " late" : "";
+    out.innerHTML =
+      '<div class="card">' +
+        '<div class="top"><div><div class="fno">' + esc(f.flight) + '</div><div class="airline">' + esc(f.airline) + "</div></div>" +
+        '<span class="badge ' + cls + '">' + esc(f.status) + "</span></div>" +
+        '<div class="route">' +
+          '<div><div class="code">' + esc(f.from.code) + '</div><div class="city">' + esc(f.from.city) + "</div></div>" +
+          '<div class="arrow">→</div>' +
+          '<div><div class="code">' + esc(f.to.code) + '</div><div class="city">' + esc(f.to.city) + "</div></div>" +
+        "</div>" +
+        "<table><tr><th></th><th>Scheduled</th><th>Estimated</th></tr>" +
+        "<tr><td>Departure</td><td>" + esc(f.scheduledDeparture) + '</td><td class="' + late + '">' + esc(f.estimatedDeparture) + "</td></tr>" +
+        "<tr><td>Arrival</td><td>" + esc(f.scheduledArrival) + '</td><td class="' + late + '">' + esc(f.estimatedArrival) + "</td></tr></table>" +
+        '<div class="delay"><span>Delay</span><strong class="' + late + '">' +
+          (f.delayMinutes > 0 ? f.delayMinutes + " min" : "None") + "</strong></div>" +
+        '<div class="note">Times are local to each airport. Sample data only.</div>' +
+      "</div>";
+  }
+
+  function lookup(raw) {
+    var key = norm(raw);
+    if (!key) { out.innerHTML = ""; return; }
+    if (loadError) { return msg("Couldn't load flight data", "Open this page through a web server (see README) rather than as a file."); }
+    if (!flights) { return msg("Loading…", "Flight data is still loading, try again in a moment."); }
+    var f = flights.filter(function (x) { return norm(x.flight) === key; })[0];
+    if (f) render(f);
+    else msg("No flight found for “" + esc(raw.trim().toUpperCase()) + "”",
+             "Check the number and try again, for example AI101 or 6E345.");
+  }
+
+  document.getElementById("form").addEventListener("submit", function (e) { e.preventDefault(); lookup(q.value); });
+  document.getElementById("hint").addEventListener("click", function (e) {
+    var f = e.target.getAttribute && e.target.getAttribute("data-f");
+    if (f) { q.value = f; lookup(f); }
+  });
+})();
+</script>
+</body>
+</html>
